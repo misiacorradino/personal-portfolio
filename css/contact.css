@@ -1,0 +1,276 @@
+/* ---------- Page basics ---------- */
+
+.contact-page {
+    --contact-purple: #95658b;
+
+    margin: 0;
+    background: #fff;
+    color: #000;
+
+    font-family: "nitti", "Courier New", monospace;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.contact-page *,
+.contact-page *::before,
+.contact-page *::after {
+    box-sizing: border-box;
+}
+
+.contact-page figure,
+.contact-page p {
+    margin: 0;
+}
+
+.contact-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.contact-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-page a:hover {
+    color: var(--contact-purple);
+}
+
+.contact-page a:focus-visible {
+    outline: 1px solid var(--contact-purple);
+    outline-offset: 5px;
+}
+
+
+/* ---------- Fixed navigation ---------- */
+
+.contact-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #fff;
+}
+
+.contact-header-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.contact-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.contact-header a {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.contact-brand {
+    flex-shrink: 0;
+}
+
+
+/* ---------- Main composition ---------- */
+
+.contact {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 150px 40px 90px;
+}
+
+.contact-layout {
+    display: grid;
+
+    /*
+       Empty space on the left,
+       stacked cards in the middle,
+       contact details on the right.
+    */
+
+    grid-template-columns:
+        minmax(0, 30fr) minmax(0, 42fr) minmax(0, 25fr);
+
+    column-gap: 1.5%;
+    row-gap: 50px;
+    align-items: start;
+}
+
+.contact-layout>* {
+    min-width: 0;
+}
+
+.contact-card-front {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.contact-card-back {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.contact-details {
+    grid-column: 3;
+    grid-row: 2;
+
+    padding-left: 16px;
+
+    font: inherit;
+    text-align: left;
+}
+
+.contact-details p+p {
+    margin-top: 24px;
+}
+
+.contact-details a {
+    overflow-wrap: anywhere;
+}
+
+.contact-details a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* ---------- Gentle entrance ---------- */
+
+@keyframes contactAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-card-front,
+.contact-card-back,
+.contact-details {
+    animation:
+        contactAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contact-card-front {
+    animation-delay: 120ms;
+}
+
+.contact-card-back {
+    animation-delay: 280ms;
+}
+
+.contact-details {
+    animation-delay: 440ms;
+}
+
+
+/* ---------- Tablet and narrower windows ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    .contact-header-inner {
+        padding: 25px 35px;
+    }
+
+    .contact {
+        padding: 135px 35px 70px;
+    }
+
+    .contact-layout {
+        grid-template-columns:
+            minmax(0, 15fr) minmax(0, 50fr) minmax(0, 32fr);
+
+        row-gap: 36px;
+    }
+
+    .contact-details {
+        padding-left: 8px;
+        font-size: 15px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+
+    .contact-header-inner {
+        padding: 20px;
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+    .contact-navigation {
+        gap: 10px 15px;
+    }
+
+    .contact-header a {
+        font-size: 12px;
+    }
+
+    .contact {
+        padding: 130px 22px 60px;
+    }
+
+    .contact-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+
+        max-width: 460px;
+        margin: 0 auto;
+    }
+
+    .contact-layout>* {
+        width: 100%;
+    }
+
+    .contact-details {
+        padding: 5px 0 0;
+        font-size: 16px;
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-card-front,
+    .contact-card-back,
+    .contact-details {
+        animation: none;
+    }
+}
+
+@media (min-width: 701px) {
+    .contact-layout {
+        grid-template-columns:
+            minmax(0, 1fr) 42% max-content;
+    }
+
+    .contact-details a[href^="mailto:"] {
+        white-space: nowrap;
+        overflow-wrap: normal;
+    }
+}

@@ -1,0 +1,868 @@
+/* ---------- IO... DONNA ---------- */
+
+/*
+   publications.css supplies the fixed navigation,
+   Nitti typography, page width and purple colour.
+*/
+
+.donna-page main a,
+.donna-page main a:visited {
+    color: #000;
+    text-decoration: none;
+}
+
+.donna-page main a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.donna-page main a:focus-visible {
+    outline: 1px solid #000;
+    outline-offset: 5px;
+}
+
+#donna-title,
+#donna-introduction,
+#modern-day-photos {
+    scroll-margin-top: 120px;
+}
+
+
+/* ---------- Opening composition ---------- */
+
+.donna-opening {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 22fr) minmax(0, 64fr);
+
+    column-gap: 14%;
+    align-items: start;
+}
+
+.donna-opening>* {
+    min-width: 0;
+}
+
+
+/* ---------- Introductory section list ---------- */
+
+.donna-index {
+    margin-top: 28px;
+}
+
+.donna-index ul {
+    margin: 20px 0 0;
+    padding-left: 18px;
+}
+
+.donna-index li {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ---------- Project title and website information ---------- */
+
+.donna-feature {
+    margin-top: 180px;
+}
+
+/*
+   The image begins at 36% of the page's content width.
+   This inset places the title at the shared 45% column.
+*/
+
+.donna-page .donna-feature>.publication-heading {
+    width: 85.9375%;
+    margin-left: 14.0625%;
+    margin-bottom: 36px;
+}
+
+.donna-website-notes {
+    width: 70%;
+    margin-left: 14.0625%;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.donna-website-notes p+p {
+    margin-top: 16px;
+}
+
+.donna-page .donna-opening-image {
+    margin-top: 72px;
+}
+
+
+/* ---------- First numbered text beside the illustration ---------- */
+
+.donna-introduction-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 65fr) minmax(0, 27fr);
+
+    column-gap: 8%;
+    align-items: start;
+
+    margin-top: 80px;
+}
+
+.donna-introduction-row>* {
+    min-width: 0;
+}
+
+.donna-introduction-copy {
+    text-align: justify;
+}
+
+.donna-section-number {
+    display: block;
+}
+
+.donna-introduction-copy p+p {
+    margin-top: 40px;
+}
+
+.donna-women {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+
+/* ---------- Factory photograph grid ---------- */
+
+.donna-factory {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 4%;
+    row-gap: 24px;
+    align-items: start;
+
+    margin-top: 200px;
+}
+
+.donna-factory>* {
+    min-width: 0;
+}
+
+/*
+   Eight photographs fill the first eight cells.
+   The description occupies the final bottom-right cell.
+*/
+
+.donna-factory-copy {
+    width: 85%;
+    padding-top: 16px;
+
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+
+/* ---------- Accessible PDF-link description ---------- */
+
+.donna-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ---------- Gentle entrance ---------- */
+
+/*
+   The main title and opening text already use the
+   entrance animation supplied by publications.css.
+*/
+
+.donna-feature,
+.donna-introduction-row,
+.donna-factory {
+    animation:
+        publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.donna-feature {
+    animation-delay: 280ms;
+}
+
+.donna-introduction-row {
+    animation-delay: 420ms;
+}
+
+.donna-factory {
+    animation-delay: 560ms;
+}
+
+
+/* ---------- Tablet and narrower windows ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    .donna-opening {
+        grid-template-columns:
+            minmax(0, 30fr) minmax(0, 64fr);
+
+        column-gap: 6%;
+    }
+
+    .donna-feature {
+        margin-top: 110px;
+    }
+
+    .donna-website-notes {
+        width: 85.9375%;
+    }
+
+    .donna-page .donna-opening-image {
+        margin-top: 48px;
+    }
+
+    .donna-introduction-row {
+        grid-template-columns:
+            minmax(0, 56fr) minmax(0, 38fr);
+
+        column-gap: 6%;
+        margin-top: 60px;
+    }
+
+    .donna-introduction-copy,
+    .donna-factory-copy {
+        text-align: left;
+    }
+
+    .donna-factory {
+        margin-top: 130px;
+        column-gap: 3%;
+        row-gap: 22px;
+    }
+
+    .donna-factory-copy {
+        width: 100%;
+        padding-top: 0;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+
+    .donna-opening {
+        display: block;
+    }
+
+    .donna-feature {
+        margin-top: 60px;
+    }
+
+    .donna-page .donna-feature>.publication-heading {
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 28px;
+    }
+
+    .donna-website-notes {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .donna-page .donna-opening-image {
+        margin-top: 35px;
+    }
+
+    .donna-introduction-row {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+        margin-top: 40px;
+    }
+
+    .donna-introduction-row>* {
+        width: 100%;
+    }
+
+    .donna-introduction-copy {
+        text-align: left;
+    }
+
+    .donna-introduction-copy p+p {
+        margin-top: 28px;
+    }
+
+    .donna-factory {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 4%;
+        row-gap: 20px;
+        margin-top: 80px;
+    }
+
+    .donna-factory-copy {
+        grid-column: 1 / -1;
+        width: 100%;
+        padding-top: 10px;
+
+        font-size: 16px;
+        text-align: left;
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .donna-feature,
+    .donna-introduction-row,
+    .donna-factory {
+        animation: none;
+    }
+}
+
+/* ---------- 3. Draggable archival collage ---------- */
+.donna-archive {
+    margin-top: 160px;
+    scroll-margin-top: 120px;
+}
+
+.donna-archive-composition {
+    position: relative;
+    isolation: isolate;
+}
+
+.donna-archive-copy {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15.85%;
+    z-index: 2;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.donna-archive-board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 820 / 1100;
+    isolation: isolate;
+}
+
+.donna-page .donna-archive-piece {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    appearance: none;
+    line-height: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.donna-archive.is-interactive .donna-archive-piece {
+    cursor: grab;
+    touch-action: none;
+}
+
+.donna-archive-piece img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.donna-archive.is-interactive .donna-archive-piece.is-dragging {
+    cursor: grabbing;
+}
+
+.donna-archive-piece:focus-visible,
+.donna-archive-reset:focus-visible {
+    outline: 1px solid #000;
+    outline-offset: 4px;
+}
+
+.donna-archive-tools:not([hidden]) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 24px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.donna-archive-tools p {
+    max-width: 62ch;
+}
+
+.donna-archive-reset {
+    flex-shrink: 0;
+    border: 0;
+    padding: 4px 0;
+    background: transparent;
+    color: #000;
+    font: inherit;
+    cursor: pointer;
+    text-underline-offset: 4px;
+}
+
+.donna-archive-reset:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+    .donna-archive {
+        margin-top: 110px;
+    }
+
+    .donna-archive-copy {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+    .donna-archive {
+        margin-top: 80px;
+    }
+
+    .donna-archive-copy {
+        position: static;
+        width: min(100%, 30ch);
+        margin-bottom: 32px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .donna-archive-tools:not([hidden]) {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .donna-archive {
+        animation: publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+/* ---------- 4. Research and diagrams ---------- */
+#donna-diagrams,
+#donna-visual-essay {
+    scroll-margin-top: 120px;
+}
+
+.donna-diagrams {
+    margin-top: 180px;
+}
+
+.donna-diagrams-copy {
+    width: 30%;
+    margin-left: 35%;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.donna-diagrams-copy p+p {
+    margin-top: 24px;
+}
+
+.donna-diagrams-note {
+    width: 30%;
+    margin: 56px 0 0 64%;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.donna-page .donna-topics-map {
+    width: 100%;
+    margin-top: 36px;
+}
+
+.donna-career-diagrams {
+    display: grid;
+    /* Relative widths keep all three drawings at the same height. */
+    grid-template-columns: minmax(0, 539fr) minmax(0, 658fr) minmax(0, 276fr);
+    column-gap: 7%;
+    align-items: start;
+    width: 88%;
+    margin: 90px auto 0;
+}
+
+.donna-career-diagrams>figure {
+    min-width: 0;
+}
+
+.donna-page .donna-career-timeline {
+    width: 100%;
+    margin-top: 110px;
+}
+
+/* ---------- 5. Visual essay ---------- */
+.donna-visual-essay {
+    display: grid;
+    grid-template-columns: minmax(0, 29fr) minmax(0, 67fr);
+    gap: 4%;
+    align-items: start;
+    margin-top: 200px;
+}
+
+.donna-visual-essay>* {
+    min-width: 0;
+}
+
+.donna-essay-copy {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.donna-essay-gallery {
+    display: grid;
+    gap: 36px;
+    align-items: start;
+}
+
+.donna-page .donna-essay-cover {
+    width: 46%;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .donna-diagrams {
+        margin-top: 130px;
+    }
+
+    .donna-diagrams-copy {
+        width: 36%;
+        margin-left: 32%;
+    }
+
+    .donna-diagrams-note {
+        width: 34%;
+        margin-left: 62%;
+    }
+
+    .donna-career-diagrams {
+        margin-top: 60px;
+    }
+
+    .donna-page .donna-career-timeline {
+        margin-top: 80px;
+    }
+
+    .donna-visual-essay {
+        margin-top: 140px;
+    }
+
+    .donna-essay-gallery {
+        gap: 28px;
+    }
+
+    .donna-diagrams-copy,
+    .donna-diagrams-note,
+    .donna-essay-copy {
+        text-align: left;
+    }
+}
+
+@media (max-width: 700px) {
+    .donna-diagrams {
+        margin-top: 80px;
+    }
+
+    .donna-diagrams-copy,
+    .donna-diagrams-note,
+    .donna-essay-copy {
+        width: 100%;
+        margin-left: 0;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .donna-diagrams-note {
+        margin-top: 36px;
+    }
+
+    .donna-page .donna-topics-map {
+        margin-top: 28px;
+    }
+
+    .donna-career-diagrams {
+        width: 100%;
+        margin-top: 40px;
+        column-gap: 6%;
+    }
+
+    .donna-page .donna-career-timeline {
+        margin-top: 48px;
+    }
+
+    .donna-visual-essay {
+        display: block;
+        margin-top: 80px;
+    }
+
+    .donna-essay-gallery {
+        margin-top: 32px;
+        gap: 24px;
+    }
+
+    .donna-page .donna-essay-cover {
+        width: 46%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .donna-diagrams,
+    .donna-visual-essay {
+        animation: publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+/* ---------- 6. Named collages ---------- */
+#donna-collages,
+#donna-publications {
+    scroll-margin-top: 120px;
+}
+
+.donna-collages {
+    margin-top: 180px;
+}
+
+.donna-collages-copy {
+    width: 27%;
+    margin-left: 73%;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.donna-collage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 4%;
+    row-gap: 100px;
+    align-items: start;
+    margin-top: 90px;
+}
+
+.donna-collage-grid figure {
+    min-width: 0;
+}
+
+.donna-collage-grid figcaption {
+    margin-bottom: 32px;
+    font-family: "nitti", "Courier New", monospace;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* ---------- 7. Publications and Renata's extract ---------- */
+.donna-publications {
+    margin-top: 180px;
+}
+
+.donna-publications-copy {
+    width: 30%;
+    margin-left: 35%;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.donna-publication-extract-row {
+    display: grid;
+    grid-template-columns: minmax(0, 62fr) minmax(0, 35fr);
+    gap: 3%;
+    align-items: start;
+    margin-top: 120px;
+}
+
+.donna-publication-extract-row>* {
+    min-width: 0;
+}
+
+.donna-publication-photo-pair {
+    display: grid;
+    gap: 28px;
+}
+
+.donna-page .donna-extract-label {
+    margin: 0 0 24px;
+    font-family: "nitti", "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.donna-extract-benne {
+    font-family: "Benne", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 400;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    overflow-wrap: break-word;
+}
+
+.donna-renata-prose {
+    text-align: justify;
+}
+
+.donna-renata-poem {
+    margin-top: 40px;
+    text-align: left;
+}
+
+.donna-renata-poem p+p {
+    margin-top: 18px;
+}
+
+.donna-page .donna-publication-open-book {
+    width: 62%;
+    margin: 32px 0 0 38%;
+}
+
+.donna-page .donna-publication-installation {
+    width: 62%;
+    margin-top: 40px;
+}
+
+.donna-page .donna-publication-typewriter {
+    width: 55%;
+    margin: 60px 0 0 41%;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    .donna-collages,
+    .donna-publications {
+        margin-top: 130px;
+    }
+
+    .donna-collages-copy {
+        width: 34%;
+        margin-left: 66%;
+    }
+
+    .donna-publications-copy {
+        width: 36%;
+        margin-left: 32%;
+    }
+
+    .donna-collage-grid {
+        margin-top: 70px;
+        row-gap: 70px;
+    }
+
+    .donna-collage-grid figcaption {
+        margin-bottom: 24px;
+    }
+
+    .donna-publication-extract-row {
+        grid-template-columns: minmax(0, 55fr) minmax(0, 41fr);
+        gap: 4%;
+        margin-top: 80px;
+    }
+
+    .donna-collages-copy,
+    .donna-publications-copy,
+    .donna-renata-prose {
+        text-align: left;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .donna-collages,
+    .donna-publications {
+        margin-top: 80px;
+    }
+
+    .donna-collages-copy,
+    .donna-publications-copy {
+        width: 100%;
+        margin-left: 0;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .donna-collage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 6%;
+        row-gap: 48px;
+        margin-top: 40px;
+    }
+
+    .donna-collage-grid figcaption {
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .donna-publication-extract-row {
+        display: block;
+        margin-top: 48px;
+    }
+
+    .donna-publication-photo-pair {
+        gap: 24px;
+    }
+
+    .donna-renata-extract {
+        margin-top: 36px;
+    }
+
+    .donna-extract-benne {
+        font-size: 18px;
+        line-height: 1.35;
+    }
+
+    .donna-renata-prose {
+        text-align: left;
+    }
+
+    .donna-page .donna-publication-open-book,
+    .donna-page .donna-publication-installation {
+        width: 100%;
+        margin: 32px 0 0;
+    }
+
+    .donna-page .donna-publication-typewriter {
+        width: 80%;
+        margin: 36px 0 0 20%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .donna-collages,
+    .donna-publications {
+        animation: publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}

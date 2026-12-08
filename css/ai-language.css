@@ -1,0 +1,1033 @@
+/* ---------- Page basics ---------- */
+
+.ai-page {
+    --project-purple: #95658b;
+
+    margin: 0;
+    background: #fff;
+    color: #000;
+
+    font-family: "nitti", monospace;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.ai-page *,
+.ai-page *::before,
+.ai-page *::after {
+    box-sizing: border-box;
+}
+
+.ai-page figure,
+.ai-page h1,
+.ai-page h2,
+.ai-page h3,
+.ai-page p {
+    margin: 0;
+}
+
+.ai-page h1,
+.ai-page h2,
+.ai-page h3 {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.ai-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ai-page p+p {
+    margin-top: 24px;
+}
+
+
+/* ---------- Fixed navigation ---------- */
+
+.project-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    background: #fff;
+}
+
+.project-header-inner {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.project-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 30px;
+}
+
+.project-header a {
+    color: #000;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.project-name {
+    flex-shrink: 0;
+}
+
+.project-header a:hover {
+    color: var(--project-purple);
+}
+
+.project-header a:focus-visible {
+    outline: 1px solid var(--project-purple);
+    outline-offset: 5px;
+}
+
+
+/* ---------- Main page ---------- */
+
+.ai-project {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+
+    /* Keeps the content below the fixed header. */
+    padding: 150px 60px 120px;
+}
+
+.ai-project section {
+    scroll-margin-top: 120px;
+}
+
+
+/* ---------- Opening arrangement ---------- */
+
+.project-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 0.24fr) minmax(0, 0.68fr);
+    column-gap: 8%;
+    align-items: start;
+}
+
+.project-introduction {
+    text-transform: uppercase;
+}
+
+.project-introduction h1 {
+    margin-bottom: 28px;
+    color: var(--project-purple);
+}
+
+.project-introduction h1 span {
+    display: block;
+}
+
+.project-introduction ul {
+    margin: 26px 0 0;
+    padding-left: 20px;
+}
+
+.project-introduction li+li {
+    margin-top: 26px;
+}
+
+
+/* ---------- Poster and settings ---------- */
+
+.diagram-section {
+    /* Places the poster lower than the introduction. */
+    margin-top: 210px;
+}
+
+.diagram-heading {
+    max-width: 520px;
+    margin-bottom: 30px !important;
+    margin-left: 9% !important;
+    color: var(--project-purple);
+}
+
+.diagram-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.18fr) minmax(0, 0.82fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.experiment-notes {
+    padding-top: 40px;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.experiment-notes p+p {
+    margin-top: 22px;
+}
+
+.full-diagram {
+    min-width: 0;
+}
+
+
+/* ---------- Close-ups and explanation ---------- */
+
+.project-details {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.33fr);
+    column-gap: 5%;
+    align-items: start;
+    margin-top: 40px;
+}
+
+.detail-images {
+    padding-top: 30px;
+}
+
+.token-detail {
+    width: 38%;
+    margin-left: 46% !important;
+}
+
+.flower-detail {
+    width: 65%;
+    margin-top: 90px !important;
+}
+
+.project-explanation {
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.project-explanation p+p {
+    margin-top: 24px;
+}
+
+
+/* ---------- Purple poems ---------- */
+
+.poem {
+    color: var(--project-purple);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.poem h3 {
+    text-transform: uppercase;
+}
+
+.poem-primary {
+    width: 60%;
+    margin-top: 30px;
+    text-transform: uppercase;
+    text-align: justify;
+}
+
+.poem-primary h3 {
+    margin-bottom: 24px;
+}
+
+.poem p+p {
+    margin-top: 24px;
+}
+
+
+/* ---------- Two temperature variations ---------- */
+
+.temperature-comparison {
+    width: 62%;
+    margin: 90px 0 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 42px;
+    align-items: start;
+}
+
+.comparison-poems {
+    display: flex;
+    flex-direction: column;
+    gap: 90px;
+    padding-top: 12px;
+}
+
+.comparison-poem {
+    text-align: justify;
+}
+
+.comparison-poem h3 {
+    margin-bottom: 55px;
+}
+
+.comparison-image {
+    min-width: 0;
+}
+
+
+/* ---------- Future content ---------- */
+
+.project-addition {
+    margin-top: 100px;
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1100px) {
+    .project-header-inner {
+        padding: 25px 35px;
+    }
+
+    .ai-project {
+        padding: 135px 35px 90px;
+    }
+
+    .project-opening {
+        grid-template-columns: minmax(0, 0.3fr) minmax(0, 0.64fr);
+        column-gap: 6%;
+    }
+
+    .diagram-section {
+        margin-top: 170px;
+    }
+
+    .diagram-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .diagram-heading {
+        margin-left: 0 !important;
+    }
+
+    .experiment-notes {
+        padding-top: 0;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .experiment-notes p+p {
+        margin-top: 0;
+    }
+
+    .project-details {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .token-detail {
+        width: 60%;
+        margin-left: auto !important;
+    }
+
+    .flower-detail {
+        width: 100%;
+    }
+
+    .poem-primary {
+        width: 75%;
+    }
+
+    .temperature-comparison {
+        width: 75%;
+        column-gap: 30px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+    .project-header-inner {
+        padding: 20px;
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+    .project-navigation {
+        column-gap: 15px;
+        row-gap: 10px;
+    }
+
+    .project-header a {
+        font-size: 12px;
+    }
+
+    .ai-project {
+        padding: 130px 22px 70px;
+    }
+
+    .project-opening,
+    .project-details {
+        display: block;
+    }
+
+    .project-introduction {
+        max-width: 420px;
+    }
+
+    .diagram-section {
+        margin-top: 70px;
+    }
+
+    .diagram-heading {
+        margin-bottom: 25px !important;
+    }
+
+    .diagram-heading br {
+        display: none;
+    }
+
+    .project-details {
+        margin-top: 50px;
+    }
+
+    .detail-images {
+        padding-top: 0;
+    }
+
+    .token-detail {
+        width: 55%;
+        max-width: 250px;
+        margin-left: auto !important;
+        margin-right: 5% !important;
+    }
+
+    .flower-detail {
+        width: 85%;
+        margin-top: 55px !important;
+    }
+
+    .poem-primary {
+        width: 85%;
+        max-width: 280px;
+    }
+
+    .project-explanation {
+        max-width: 460px;
+        margin-top: 65px;
+        text-align: left;
+    }
+
+    .temperature-comparison {
+        width: 100%;
+        margin-top: 65px;
+        column-gap: 20px;
+    }
+
+    .comparison-poems {
+        gap: 45px;
+        padding-top: 0;
+    }
+
+    .comparison-poem {
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .comparison-poem h3 {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .temperature-comparison {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 35px;
+    }
+
+    .comparison-image {
+        width: 75%;
+        margin-left: auto !important;
+    }
+}
+
+
+/* ---------- Match the Works page margins ---------- */
+
+@media (min-width: 1101px) {
+
+    .project-header-inner,
+    .ai-project {
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .project-header-inner {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .project-navigation {
+        gap: 20px;
+    }
+}
+
+
+/* ---------- Visual essays ---------- */
+
+.visual-essays {
+    margin-top: 180px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    column-gap: 6%;
+    align-items: start;
+}
+
+.essays-main {
+    min-width: 0;
+}
+
+.ai-page .essays-heading {
+    width: 58%;
+    margin: 0 0 70px auto;
+
+    color: var(--project-purple);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+/*
+    First row:
+    image | metaphor options | quotation
+
+    Following rows:
+    image | image
+*/
+
+.essay-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 0.42fr) minmax(0, 0.7fr);
+
+    gap: 18px;
+    align-items: start;
+}
+
+.metaphor-options {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.metaphor-options button {
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+
+    background: transparent;
+    color: var(--project-purple);
+
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+
+    text-underline-offset: 4px;
+}
+
+.metaphor-options button[aria-pressed="true"],
+.metaphor-options button:hover {
+    text-decoration: underline;
+}
+
+.metaphor-options button:focus-visible {
+    outline: 1px solid var(--project-purple);
+    outline-offset: 5px;
+}
+
+
+/* ---------- Quotation beside the selected essay ---------- */
+
+.essay-quotation {
+    grid-column: 3;
+    grid-row: 1;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.essay-quotation blockquote {
+    margin: 0;
+    padding: 0;
+}
+
+.essay-quotation figcaption {
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+.essay-quotation cite {
+    display: block;
+    font-style: normal;
+}
+
+.essay-quotation figcaption span {
+    display: block;
+    margin-top: 5px;
+}
+
+
+/* ---------- Essay images ---------- */
+
+.essay-image {
+    min-width: 0;
+}
+
+.essay-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.essay-image[data-page="1"] {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.essay-image[data-page="2"] {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.essay-image[data-page="3"] {
+    grid-column: 2 / 4;
+    grid-row: 2;
+}
+
+.essay-image[data-page="4"] {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.essay-image[data-page="5"] {
+    grid-column: 2 / 4;
+    grid-row: 3;
+}
+
+.essay-image[data-page="6"] {
+    grid-column: 2 / 4;
+    grid-row: 4;
+}
+
+
+/* ---------- Unchanging introduction on the right ---------- */
+
+.essays-introduction {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.essays-introduction p+p {
+    margin-top: 25px;
+}
+
+.essays-introduction p:nth-child(4) {
+    margin-top: 45px;
+}
+
+
+/* ---------- Screen-reader announcement ---------- */
+
+.essay-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* ---------- Visual essays on smaller screens ---------- */
+
+@media (max-width: 1000px) {
+    .visual-essays {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 50px;
+        margin-top: 110px;
+    }
+
+    .essays-introduction {
+        grid-row: 1;
+        max-width: 520px;
+        text-align: left;
+    }
+
+    .ai-page .essays-heading {
+        width: 100%;
+        margin-bottom: 35px;
+    }
+}
+
+@media (max-width: 600px) {
+    .essay-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .metaphor-options {
+        grid-column: 1 / -1;
+        grid-row: 1;
+
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .essay-quotation {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: 420px;
+        margin-bottom: 15px !important;
+        font-size: 13px;
+    }
+
+    .essay-image[data-page="1"] {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .essay-image[data-page="2"] {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    .essay-image[data-page="3"] {
+        grid-column: 2;
+        grid-row: 4;
+    }
+
+    .essay-image[data-page="4"] {
+        grid-column: 1;
+        grid-row: 5;
+    }
+
+    .essay-image[data-page="5"] {
+        grid-column: 2;
+        grid-row: 5;
+    }
+
+    .essay-image[data-page="6"] {
+        grid-column: 2;
+        grid-row: 6;
+    }
+}
+
+
+/* ---------- Equal widths for both essay image columns ---------- */
+
+@media (min-width: 601px) {
+    .essay-layout {
+        gap: 18px;
+
+        grid-template-columns:
+            minmax(0, calc(50% - 9px)) minmax(0, 0.42fr) minmax(0, 0.7fr);
+    }
+}
+
+
+/* ---------- Consistent text sizes ---------- */
+
+.ai-page {
+    --research-text-size: 16px;
+    --research-small-size: 12px;
+}
+
+.ai-page .project-introduction,
+.ai-page .project-introduction h1,
+.ai-page .diagram-heading,
+.ai-page .project-explanation,
+.ai-page .poem,
+.ai-page .poem h3,
+.ai-page .essays-heading,
+.ai-page .essays-introduction,
+.ai-page .metaphor-options button {
+    font-size: var(--research-text-size);
+    line-height: 1.5;
+}
+
+/* Only these two areas use smaller text. */
+
+.ai-page .experiment-notes,
+.ai-page .essay-quotation {
+    font-size: var(--research-small-size);
+    line-height: 1.5;
+}
+
+
+/* ---------- Align the two research titles ---------- */
+
+/*
+    The titles sit inside different-width containers.
+    These offsets place them on the same page column.
+*/
+
+@media (min-width: 1101px) {
+    .ai-page .essays-heading {
+        width: auto;
+        margin-left: calc(100% * 0.3812 / 0.705);
+        margin-right: 0;
+    }
+}
+
+@media (min-width: 1001px) and (max-width: 1100px) {
+    .ai-page .essays-heading {
+        width: auto;
+        margin-left: calc(100% * 0.36 / 0.705);
+        margin-right: 0;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+    .ai-page .essays-heading {
+        width: auto;
+        margin-left: 36%;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .ai-page .diagram-heading,
+    .ai-page .essays-heading {
+        width: auto;
+        margin-left: 0 !important;
+        margin-right: 0;
+    }
+}
+
+
+/* ---------- Diagram details ---------- */
+
+/* Use the full available width for the opening layout. */
+@media (min-width: 1101px) {
+    .project-opening {
+        grid-template-columns: minmax(0, 24fr) minmax(0, 68fr);
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .project-opening {
+        grid-template-columns: minmax(0, 30fr) minmax(0, 64fr);
+    }
+}
+
+/* Both zooms on the left; explanation on the right. */
+.project-details {
+    display: grid;
+    grid-template-columns: minmax(0, 60fr) minmax(0, 34fr);
+    column-gap: 6%;
+    align-items: start;
+    margin-top: 40px;
+}
+
+.project-details>.detail-images {
+    min-width: 0;
+    padding-top: 30px;
+}
+
+/* Larger first zoom, positioned towards the centre. */
+.project-details .token-detail {
+    width: 44%;
+    max-width: none;
+    margin: 0 0 0 42% !important;
+}
+
+/* Second zoom follows the first while the text continues beside it. */
+.project-details .flower-detail {
+    width: 70%;
+    margin: 80px 0 0 8% !important;
+}
+
+/* Wider explanation column. */
+.project-details>.project-explanation {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+}
+
+/* Space before the visual essays. */
+.visual-essays {
+    margin-top: 280px;
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .project-details {
+        grid-template-columns: minmax(0, 54fr) minmax(0, 40fr);
+        gap: 6%;
+    }
+
+    .project-details .token-detail {
+        width: 60%;
+        margin-left: 30% !important;
+    }
+
+    .project-details .flower-detail {
+        width: 90%;
+        margin-left: 5% !important;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+    .project-details {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .project-details>.detail-images {
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .project-details .token-detail {
+        width: 75%;
+        max-width: 340px;
+        margin: 0 auto !important;
+    }
+
+    .project-details .flower-detail {
+        width: 100%;
+        margin: 50px 0 0 !important;
+    }
+
+    .visual-essays {
+        margin-top: 160px;
+    }
+}
+
+.project-details>.project-explanation {
+    position: relative;
+    top: 0;
+}
+
+@media (min-width: 1200px) {
+    .project-details>.project-explanation {
+        top: -60px;
+    }
+}
+
+/* Gentle entrance animation */
+
+@keyframes aiAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-project .project-introduction,
+.ai-project .diagram-section,
+.ai-project .detail-images,
+.ai-project .project-explanation,
+.ai-project .temperature-comparison,
+.ai-project .visual-essays {
+    animation: aiAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-project .project-introduction {
+    animation-delay: 80ms;
+}
+
+.ai-project .diagram-section {
+    animation-delay: 200ms;
+}
+
+.ai-project .detail-images {
+    animation-delay: 350ms;
+}
+
+.ai-project .project-explanation {
+    animation-delay: 500ms;
+}
+
+.ai-project .temperature-comparison {
+    animation-delay: 650ms;
+}
+
+.ai-project .visual-essays {
+    animation-delay: 800ms;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ai-project .project-introduction,
+    .ai-project .diagram-section,
+    .ai-project .detail-images,
+    .ai-project .project-explanation,
+    .ai-project .temperature-comparison,
+    .ai-project .visual-essays {
+        animation: none;
+    }
+}
+
+/* Links from the introduction to each work */
+
+.ai-page .project-jump-link,
+.ai-page .project-jump-link:visited {
+    color: #000;
+    text-decoration: none;
+}
+
+.ai-page .project-jump-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ai-page .project-jump-link:focus-visible {
+    outline: 1px solid #000;
+    outline-offset: 4px;
+}
+
+/* Keep the destination titles below the fixed navigation */
+
+#diagram-title,
+#visual-essays-title {
+    scroll-margin-top: 120px;
+}

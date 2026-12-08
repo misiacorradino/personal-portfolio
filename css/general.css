@@ -1,0 +1,33 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "nitti", monospace;
+    font-weight: 300;
+    font-style: normal;
+}
+
+.site-header {
+    width: 100%;
+}
+
+.top-navigation {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 25px 40px;
+
+    display: flex;
+    gap: 20px;
+}
+
+.top-navigation a {
+    color: inherit;
+
+    font-size: 15px;
+
+    text-decoration: none;
+}

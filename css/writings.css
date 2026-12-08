@@ -1,0 +1,303 @@
+/* The shared stylesheet supplies the fixed navigation, Nitti and Benne. */
+.writings-page [hidden] {
+    display: none !important;
+}
+
+.writings-page .writings-introduction>.series-title {
+    margin-bottom: 20px;
+}
+
+.writings-language {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.writings-language button {
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    padding: 8px 0;
+    background: transparent;
+    color: #000;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    text-underline-offset: 4px;
+}
+
+.writings-language button[aria-pressed="true"] {
+    color: var(--publication-purple);
+}
+
+.writings-language button:hover {
+    text-decoration: underline;
+}
+
+.writings-page .writings-translation-note {
+    width: min(100%, 42ch);
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.writings-documents {
+    width: 55%;
+    margin: 150px 0 0 45%;
+}
+
+.writings-documents ul {
+    display: grid;
+    gap: 28px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.writings-documents a,
+.writings-documents a:visited {
+    color: var(--publication-purple);
+    font-size: 14px;
+    line-height: 1.6;
+    text-decoration: none;
+    overflow-wrap: break-word;
+}
+
+.writings-documents a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* A flowing grid keeps the dispersed placement while poems expand.
+   No fixed heights or absolute positions: open poems never cover each other. */
+.writings-poems {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2%;
+    row-gap: 150px;
+    align-items: start;
+    margin-top: 110px;
+    padding-bottom: 100px;
+}
+
+.writing-poem {
+    min-width: 0;
+    text-align: center;
+    scroll-margin-top: 120px;
+}
+
+.poem-1 {
+    grid-column: 2 / span 4;
+    grid-row: 1;
+}
+
+.poem-2 {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+    margin-top: 75px;
+}
+
+.poem-3 {
+    grid-column: 2 / span 5;
+    grid-row: 2;
+}
+
+.poem-4 {
+    grid-column: 8 / span 4;
+    grid-row: 2;
+    margin-top: 100px;
+}
+
+.poem-5 {
+    grid-column: 4 / span 4;
+    grid-row: 3;
+}
+
+.poem-6 {
+    grid-column: 9 / span 4;
+    grid-row: 3;
+    margin-top: 130px;
+}
+
+.poem-7 {
+    grid-column: 1 / span 5;
+    grid-row: 4;
+    margin-top: 40px;
+}
+
+.poem-8 {
+    grid-column: 8 / span 5;
+    grid-row: 4;
+    margin-top: 40px;
+}
+
+.writing-poem summary {
+    display: block;
+    padding: 10px 0;
+    list-style: none;
+    color: var(--publication-purple);
+    font-family: "nitti", "Courier New", monospace;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    text-underline-offset: 4px;
+    overflow-wrap: break-word;
+}
+
+.writing-poem summary::-webkit-details-marker {
+    display: none;
+}
+
+.writing-poem summary::marker {
+    content: "";
+}
+
+.writing-poem summary:hover {
+    text-decoration: underline;
+}
+
+.writings-language button:focus-visible,
+.writings-documents a:focus-visible,
+.writing-poem summary:focus-visible {
+    outline: 1px solid var(--publication-purple);
+    outline-offset: 5px;
+}
+
+.writing-poem-body {
+    margin-top: 8px;
+    font-family: "Benne", Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.35;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    overflow-wrap: break-word;
+}
+
+.writing-poem-body p+p {
+    margin-top: 24px;
+}
+
+.writings-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .writings-documents {
+        margin-top: 110px;
+    }
+
+    .writings-poems {
+        column-gap: 1.5%;
+        row-gap: 110px;
+        margin-top: 90px;
+    }
+
+    .poem-1 {
+        grid-column: 1 / span 5;
+    }
+
+    .poem-2 {
+        grid-column: 7 / span 6;
+    }
+
+    .poem-3 {
+        grid-column: 2 / span 5;
+    }
+
+    .poem-4 {
+        grid-column: 8 / span 5;
+    }
+
+    .poem-5 {
+        grid-column: 3 / span 5;
+    }
+
+    .poem-6 {
+        grid-column: 8 / span 5;
+    }
+
+    .poem-7 {
+        grid-column: 1 / span 6;
+    }
+
+    .poem-8 {
+        grid-column: 8 / span 5;
+    }
+}
+
+@media (max-width: 700px) {
+    .writings-language button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .writings-documents {
+        width: 100%;
+        margin: 70px 0 0;
+    }
+
+    .writings-documents ul {
+        gap: 24px;
+    }
+
+    .writings-poems {
+        display: block;
+        margin-top: 80px;
+        padding-bottom: 40px;
+    }
+
+    .writing-poem {
+        width: 92%;
+        margin: 0;
+    }
+
+    .writing-poem+.writing-poem {
+        margin-top: 80px;
+    }
+
+    .writing-poem:nth-child(even) {
+        margin-left: 8%;
+    }
+
+    .writing-poem summary {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .writings-documents,
+    .writings-poems {
+        animation: publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+    }
+}
+
+/* Additional poems extend the dispersed layout; mobile keeps reading order. */
+@media (min-width: 701px) {
+    .poem-9 {
+        grid-column: 2 / span 5;
+        grid-row: 5;
+    }
+
+    .poem-10 {
+        grid-column: 8 / span 5;
+        grid-row: 5;
+        margin-top: 90px;
+    }
+
+    .poem-11 {
+        grid-column: 4 / span 6;
+        grid-row: 6;
+    }
+}

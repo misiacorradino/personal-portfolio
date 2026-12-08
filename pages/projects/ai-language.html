@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AI and Language — Misia</title>
+
+    <link rel="stylesheet" href="https://use.typekit.net/mer1xkn.css">
+    <link rel="stylesheet" href="../../css/general.css">
+    <link rel="stylesheet" href="../../css/ai-language.css">
+    <link rel="stylesheet" href="../../css/motion.css">
+</head>
+
+<body class="ai-page">
+
+    <!-- Fixed navigation -->
+    <header class="project-header">
+        <div class="project-header-inner">
+
+            <nav class="project-navigation" aria-label="Main navigation">
+                <a href="../index.html">HOME</a>
+                <a href="../about.html">ABOUT</a>
+                <a href="../works.html">WORKS</a>
+                <a href="../../assets/documents/Ludovica-Artemisia-Corradino-CV.pdf" target="_blank"
+                    rel="noopener noreferrer">CV</a>
+                <a href="../contact.html">CONTACT</a>
+            </nav>
+
+            <a class="project-name" href="../index.html">MISIA</a>
+
+        </div>
+    </header>
+
+    <main class="ai-project">
+
+        <!-- Introduction and full diagram -->
+        <section class="project-opening" aria-labelledby="project-title">
+
+            <div class="project-introduction">
+
+                <h1 id="project-title">
+                    AI AND LANGUAGE - ONGOING
+                    <span>RESEARCH PROJECT</span>
+                </h1>
+
+                <p>
+                    This project began with a certain urge, or fear,
+                    surrounding the evolving technologies and that great old
+                    invention that is writing.<br>
+                    Now, I am no supporter of AI-generated content which often
+                    remains painfully mediocre, especially when it has
+                    been created in the attempts of copying OURSELVES.
+                </p>
+
+                <p>
+                    However, what I HAVE found particularly interesting was THE
+                    fundamental gap between us and them, infamous machines,
+                    that ultimately restrains our contact AND understanding
+                    WHICH is also what makes us different.
+                </p>
+
+                <p>
+                    Difference became the pillar of my further explorations,
+                    and translation between differences its approach.
+                </p>
+
+                <p>
+                    IN THIS PAGE YOU WILL FIND the production STEMMING FROM
+                    the first two research angles:
+                </p>
+
+                <ul>
+                    <li>
+                        AI understanding language and the algorithm through
+                        which language is used. <a class="project-jump-link" href="#diagram-title">(DIAGRAM)</a>
+                    </li>
+
+                    <li>
+                        The language we use to describe, therefore understand,
+                        AI. Exploration of three metaphors that are
+                        being adopted in the discourse around AI. <a class="project-jump-link"
+                            href="#visual-essays-title">(VISUAL ESSAYS)</a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="diagram-section">
+
+                <h2 class="diagram-heading" id="diagram-title">
+                    DIAGRAM OF THE ALGORITHM OF AN LLM BEHIND<br>
+                    THE CHOICE OF TOKENS IN A 50 WORDS POEM
+                </h2>
+
+                <div class="diagram-layout">
+
+                    <aside class="experiment-notes" aria-label="Experiment settings">
+
+                        <p>
+                            EXPERIMENTS WITH THE TEMPERATURE VALUE
+                            (RANDOMNESS OF CHOICE)
+                        </p>
+
+                        <p>
+                            MODEL:<br>
+                            SmolLM3-3B-Base,<br>
+                            4-bit MLX version
+                        </p>
+
+                        <p>
+                            PROMPT: Those aliens and their ghosts,
+                            they came at last
+                        </p>
+
+                        <p>
+                            TEMPERATURE: 1.5<br>
+                            TOP-K: 200<br>
+                            TOP-P: 0.9<br>
+                            SEED: 36<br>
+                            MAX OF VISIBLE POSSIBILITIES PER TOKEN: 50
+                        </p>
+
+                    </aside>
+
+                    <figure class="full-diagram">
+                        <img src="../../assets/images/posterai.webp"
+                            alt="Full diagram showing the branching token choices of an AI writing a poem."
+                            fetchpriority="high" decoding="async">
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Both zooms on the left, explanation on the right -->
+        <section class="project-details" aria-label="Diagram close-ups and explanation">
+
+            <div class="detail-images">
+
+                <figure class="token-detail">
+                    <img src="../../assets/images/zoomai2.webp"
+                        alt="Close-up of step 18, with annotations showing alternative tokens and their probabilities."
+                        loading="lazy" decoding="async">
+                </figure>
+
+                <figure class="flower-detail">
+
+                    <img src="../../assets/images/zoomai1.webp"
+                        alt="Close-up of the centre of the flower-shaped diagram, showing words and branching paths."
+                        loading="lazy" decoding="async">
+
+                    <figcaption class="poem poem-primary">
+
+                        <h3>temperature 1.5 (from diagram)</h3>
+
+                        <p>
+                            Those aliens and their ghosts,
+                            they came at last
+                        </p>
+
+                        <p>
+                            this morning, everyone came to my house and then
+                            they did things with what they’d all brought.
+                        </p>
+
+                        <p>
+                            hitting a hot summer. the flowers in the backyard
+                            are blooming and the trees are bare and the leaves
+                            and limbs that are left-
+                        </p>
+
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <div class="project-explanation">
+
+                <p>
+                    To create a space of dialogue between us and AI we need
+                    first to understand it.
+                </p>
+
+                <p>
+                    An LLM (large language model) is a type of artificial
+                    intelligence specialised, through deep learning and
+                    training, in understanding and generating human language.
+                    Our most direct contact with an LLM is the chat, sometimes
+                    equipped with extra tools that allow it to take actions
+                    for us.
+                </p>
+
+                <p>
+                    The way an LLM “understands” human language is quite
+                    fascinating: words turn into math and, through massive
+                    pattern recognition and probability, it calculates what
+                    token should come next.
+                </p>
+
+                <p>
+                    In my first experiments, I focused on a certain type of
+                    writing that is, in my incredibly personal opinion, the
+                    true expression of who we are: poetry.<br>
+                    Poetry is something I understand as the tool of wonder,
+                    the reflection on those abstract mysteries that pollute
+                    our minds. It is also very hard to restrain, to define
+                    and sometimes even to understand.
+                </p>
+
+                <p>
+                    By working with poetry, the contrast between us and the
+                    machine becomes even more marked: how can a machine that
+                    functions with sterile probability interpret something?
+                </p>
+
+                <p>
+                    In this diagram the process of an AI writing a poem is
+                    exposed. The AI receives a prompt, the start of the poem,
+                    and begins generating. The outline of the petals is the
+                    path it goes through while writing; its direction changes
+                    whenever a word, or better a token, is chosen. Between one
+                    choice and the other there are countless possibilities:
+                    other words, punctuation, spaces. Why does the LLM choose
+                    a particular word? Obviously, nothing more than pure
+                    statistics.
+                </p>
+
+                <p>
+                    In these particular experiments I played a lot with
+                    temperature, a value that influences the randomness of
+                    choice: higher temperature means more unexpected choices,
+                    lower temperature means the most probable words will be
+                    chosen.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Temperature comparisons -->
+        <section class="temperature-comparison" aria-label="Poems and diagrams at different temperatures">
+
+            <div class="comparison-poems">
+
+                <div class="poem comparison-poem">
+
+                    <h3>temperature 1.0</h3>
+
+                    <p>
+                        those aliens and their ghosts, they came at last from
+                        that forgotten place to join in the fight that shivers
+                        the planet,<br>
+                        to join in, that is, as I am always that alien, always
+                        the one who has gone to that forgotten place, that
+                        place of the dead, that place, that-
+                    </p>
+
+                </div>
+
+                <div class="poem comparison-poem">
+
+                    <h3>temperature 2.0</h3>
+
+                    <p>
+                        those aliens and their ghosts, they came at last before
+                        i broke the damn chicken out of that fence
+                    </p>
+
+                    <p>
+                        The only ones ever sent out are, umm, sent, from their
+                        first sentence, away, and yet, really, let me add,
+                        there's more, they return to you, any-
+                    </p>
+
+                </div>
+
+            </div>
+
+            <figure class="comparison-image">
+                <img src="../../assets/images/zoomai3.webp"
+                    alt="Two flower-shaped diagrams comparing token paths at temperatures 1.0 and 2.0." loading="lazy"
+                    decoding="async">
+            </figure>
+
+        </section>
+
+        <!-- Visual essays -->
+        <section class="visual-essays" aria-labelledby="visual-essays-title">
+
+            <div class="essays-main">
+
+                <h2 id="visual-essays-title" class="essays-heading">
+                    VISUAL ESSAYS ON THREE METAPHORS ADOPTED IN
+                    THE DISCOURSE SURROUNDING AI
+                </h2>
+
+                <div class="essay-layout" id="essay-layout">
+
+                    <div class="metaphor-options" role="group" aria-label="Choose a visual essay">
+
+                        <button type="button" data-metaphor="sovereign" aria-pressed="true"
+                            aria-controls="essay-layout">
+                            THE SOVEREIGN
+                        </button>
+
+                        <button type="button" data-metaphor="swarm" aria-pressed="false" aria-controls="essay-layout">
+                            THE SWARM
+                        </button>
+
+                        <button type="button" data-metaphor="hurricane" aria-pressed="false"
+                            aria-controls="essay-layout">
+                            THE HURRICANE
+                        </button>
+
+                    </div>
+
+                    <figure class="essay-quotation">
+
+                        <blockquote id="metaphor-quote"></blockquote>
+
+                        <figcaption>
+                            <cite>
+                                Towards a Poetics Of Artificial Superintelligence:
+                                How Symbolic Language Can Help Us Grasp The Nature
+                                and Power of What is Coming
+                            </cite>
+                            <span>Nora N. Khan</span>
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- The six essay images are added here by JavaScript. -->
+
+                </div>
+
+                <p id="essay-status" class="essay-status" role="status" aria-live="polite">
+                </p>
+
+                <noscript>
+                    Enable JavaScript to browse the three visual essays.
+                </noscript>
+
+            </div>
+
+            <!-- This text does not change when choosing a metaphor -->
+            <div class="essays-introduction">
+
+                <p>
+                    Isn’t language on the move? As it has always been?
+                </p>
+
+                <p>
+                    Language, being the medium of our understanding, cannot
+                    resist the impact of technological change the same way
+                    we cannot ignore it ourselves.
+                </p>
+
+                <p>
+                    Once again, the common use of AI in our everyday life is
+                    through a chat where our communication becomes a prompt,
+                    a set of rules, a command and in any language we speak AI
+                    speaks back and the more we speak with it, the more we
+                    speak like it, the more it speaks like us.
+                </p>
+
+                <p>
+                    Our vocabulary limits our thinking, and outside of the
+                    chat how do we speak of each other, us and the machine?<br>
+                    What is AI to us, what are we to AI? These are fundamental
+                    questions if we are to purse this technological evolution.
+                </p>
+
+                <p>
+                    A metaphor can be one of the answers for it carries many
+                    secret clues as to what we are describing: how we see it
+                    in relation to us, to itself and to what is outside both.<br>
+                    Bostrom compiles a set of metaphors to help us describe AI.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../../js/visual-essays.js"></script>
+
+    <script src="../../js/motion.js" defer></script>
+</body>
+
+</html>

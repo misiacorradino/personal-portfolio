@@ -1,0 +1,397 @@
+/* Something Else uses the shared fixed navigation, Nitti font and page width. */
+.something-else-page .something-else-intro>.series-title {
+    margin-bottom: 24px;
+}
+
+.something-else-index ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.something-else-page main a,
+.something-else-page main a:visited {
+    color: #000;
+    text-decoration: none;
+}
+
+.something-else-page main a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.something-else-page main a:focus-visible {
+    outline: 1px solid #000;
+    outline-offset: 4px;
+}
+
+#nodus-tollens {
+    scroll-margin-top: 120px;
+}
+
+.nodus-project {
+    margin-top: 130px;
+}
+
+.something-else-page .nodus-project>.publication-heading {
+    width: 55%;
+    margin: 0 0 0 45%;
+}
+
+.nodus-definition {
+    width: 34%;
+    margin: 36px 0 0 48%;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.nodus-layout {
+    width: 88%;
+    margin: 72px 0 0 8%;
+}
+
+.nodus-publication-strip {
+    display: grid;
+    /* Preserve the pages' proportions at a shared display height. */
+    grid-template-columns: minmax(0, 369fr) minmax(0, 720fr) minmax(0, 713fr);
+    gap: 1.5%;
+    align-items: start;
+}
+
+.nodus-row {
+    display: grid;
+    align-items: start;
+}
+
+.nodus-row>*,
+.nodus-publication-strip>* {
+    min-width: 0;
+}
+
+.nodus-balcony-row {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 55fr);
+    gap: 3%;
+    margin-top: 48px;
+}
+
+.nodus-renewal-row {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 38fr);
+    gap: 8%;
+    margin-top: 72px;
+}
+
+.nodus-language-row {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 55fr);
+    gap: 3%;
+    margin-top: 80px;
+}
+
+.nodus-copy {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.nodus-copy p+p {
+    margin-top: 24px;
+}
+
+/* The supplied transparent artwork includes a wide blank margin.
+   Frame the artwork without altering the source image. */
+.something-else-page .nodus-final-art {
+    position: relative;
+    width: 54%;
+    aspect-ratio: 1;
+    margin: 24px 0 0;
+    overflow: hidden;
+}
+
+.something-else-page .nodus-final-art img {
+    position: absolute;
+    top: -25%;
+    left: -40%;
+    width: 180%;
+    max-width: none;
+    height: auto;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .nodus-project {
+        margin-top: 100px;
+    }
+
+    .nodus-definition {
+        width: 44%;
+        margin-left: 48%;
+    }
+
+    .nodus-layout {
+        width: 96%;
+        margin-left: 2%;
+        margin-top: 56px;
+    }
+
+    .nodus-copy {
+        text-align: left;
+    }
+
+    .nodus-renewal-row,
+    .nodus-language-row {
+        margin-top: 60px;
+    }
+}
+
+@media (max-width: 700px) {
+    .nodus-project {
+        margin-top: 64px;
+    }
+
+    .something-else-page .nodus-project>.publication-heading {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .nodus-definition {
+        width: 100%;
+        margin: 28px 0 0;
+        font-size: 16px;
+    }
+
+    .nodus-layout {
+        width: 100%;
+        margin: 40px 0 0;
+    }
+
+    .nodus-row {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        margin-top: 40px;
+    }
+
+    .nodus-row>* {
+        width: 100%;
+    }
+
+    .nodus-copy {
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .something-else-page .nodus-final-art {
+        width: 80%;
+        margin-top: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .nodus-project {
+        animation: publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+    }
+}
+
+/* ---------- Postcards and a little story ---------- */
+#postcards-title {
+    scroll-margin-top: 120px;
+}
+
+.postcards-project {
+    margin-top: 220px;
+}
+
+.something-else-page .postcards-project>.publication-heading {
+    width: 55%;
+    margin: 0 0 0 45%;
+}
+
+.postcards-introduction {
+    width: 34%;
+    margin: 36px 0 0 48%;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.something-else-page .postcards-artwork {
+    width: 88%;
+    margin: 100px 0 0 8%;
+}
+
+.postcards-closing {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 38fr);
+    column-gap: 24%;
+    align-items: start;
+    width: 88%;
+    margin: 64px 0 0 8%;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.postcards-closing>* {
+    min-width: 0;
+}
+
+.postcards-memory p+p {
+    margin-top: 24px;
+}
+
+.postcards-story {
+    margin-top: 100px;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .postcards-project {
+        margin-top: 150px;
+    }
+
+    .postcards-introduction {
+        width: 44%;
+    }
+
+    .something-else-page .postcards-artwork {
+        width: 96%;
+        margin: 72px 0 0 2%;
+    }
+
+    .postcards-closing {
+        width: 96%;
+        margin-left: 2%;
+        margin-top: 48px;
+        grid-template-columns: minmax(0, 43fr) minmax(0, 43fr);
+        column-gap: 14%;
+        text-align: left;
+    }
+
+    .postcards-story {
+        margin-top: 64px;
+    }
+}
+
+@media (max-width: 700px) {
+    .postcards-project {
+        margin-top: 90px;
+    }
+
+    .something-else-page .postcards-project>.publication-heading {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .postcards-introduction {
+        width: 100%;
+        margin: 28px 0 0;
+        font-size: 16px;
+    }
+
+    .something-else-page .postcards-artwork {
+        width: 100%;
+        margin: 40px 0 0;
+    }
+
+    .postcards-closing {
+        display: block;
+        width: 100%;
+        margin: 32px 0 0;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .postcards-story {
+        margin-top: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .postcards-project {
+        animation: publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+/* ---------- Posters ---------- */
+#posters-title {
+    scroll-margin-top: 120px;
+}
+
+.posters-project {
+    margin-top: 220px;
+}
+
+.something-else-page .posters-project>.publication-heading {
+    width: 55%;
+    margin: 0 0 0 45%;
+}
+
+.posters-introduction {
+    width: 34%;
+    margin: 36px 0 0 48%;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.posters-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 47fr);
+    column-gap: 9%;
+    row-gap: 140px;
+    align-items: start;
+    margin-top: 200px;
+}
+
+.posters-gallery>figure {
+    min-width: 0;
+}
+
+/* The right-hand posters sit lower, following the prototype. */
+.posters-gallery>figure:nth-child(even) {
+    transform: translateY(40%);
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .posters-project {
+        margin-top: 150px;
+    }
+
+    .posters-introduction {
+        width: 44%;
+    }
+
+    .posters-gallery {
+        margin-top: 130px;
+        row-gap: 90px;
+    }
+}
+
+@media (max-width: 700px) {
+    .posters-project {
+        margin-top: 90px;
+    }
+
+    .something-else-page .posters-project>.publication-heading {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .posters-introduction {
+        width: 100%;
+        margin: 28px 0 0;
+        font-size: 16px;
+    }
+
+    .posters-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 48px;
+    }
+
+    .posters-gallery>figure:nth-child(even) {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .posters-project {
+        animation: publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}

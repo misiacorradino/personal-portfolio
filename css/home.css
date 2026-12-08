@@ -1,0 +1,297 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #111;
+    font-family: "nitti", "Courier New", monospace;
+    font-weight: 300;
+    letter-spacing: normal;
+}
+
+.home {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 88px) 5% 32px;
+
+    display: grid;
+    grid-template-columns:
+        minmax(80px, 1fr) minmax(0, 8fr) minmax(100px, 1fr);
+
+    grid-template-areas:
+        ".    name     ."
+        "menu artwork  notes"
+        ".    location .";
+
+    column-gap: 20px;
+    row-gap: 28px;
+    align-content: start;
+}
+
+/* Name */
+.name {
+    grid-area: name;
+    margin: 0;
+    position: static;
+    transform: none;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.name span {
+    color: #95658b;
+}
+
+/* Artwork */
+.center-image {
+    grid-area: artwork;
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+}
+
+/* Left menu */
+.navigation {
+    grid-area: menu;
+    align-self: center;
+    position: static;
+    transform: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.navigation a {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+/* Right column */
+.side-notes {
+    grid-area: notes;
+    position: relative;
+}
+
+.portfolio-label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-transform: uppercase;
+}
+
+.artwork-note {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: normal;
+}
+
+/* Locations */
+.location {
+    grid-area: location;
+    position: static;
+    transform: none;
+
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: uppercase;
+}
+
+/* Phone and narrow tablet layout */
+@media (max-width: 800px) {
+    .home {
+        padding: 32px 20px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "name"
+            "menu"
+            "artwork"
+            "notes"
+            "location";
+
+        gap: 24px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    .side-notes {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .portfolio-label,
+    .artwork-note {
+        position: static;
+        transform: none;
+    }
+}
+
+/* Adjust the desktop layout only. */
+@media (min-width: 801px) {
+    .home {
+        width: 100%;
+        max-width: none;
+        min-height: 100svh;
+        padding: 32px 5vw;
+
+        grid-template-columns:
+            minmax(140px, 1fr) auto minmax(140px, 1fr);
+
+        justify-content: stretch;
+        align-content: center;
+        column-gap: 24px;
+        row-gap: 24px;
+    }
+
+    .center-image {
+        width: auto;
+        height: auto;
+
+        max-width: min(70vw, calc(90vw - 328px));
+        max-height: min(74svh, calc(100svh - 190px));
+    }
+
+    .navigation {
+        justify-self: start;
+    }
+
+    .side-notes {
+        justify-self: stretch;
+        align-self: stretch;
+        width: auto;
+        position: relative;
+    }
+
+    .portfolio-label {
+        left: auto;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .artwork-note {
+        left: 0;
+        right: auto;
+        bottom: 0;
+        margin: 0;
+    }
+}
+
+.name {
+    color: #111;
+}
+
+.name .misia-highlight {
+    color: #95658b;
+}
+
+@keyframes homeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home>.name,
+.home>.center-image,
+.home>.navigation,
+.home>.side-notes,
+.home>.location {
+    animation: homeAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home>.name {
+    animation-delay: 80ms;
+}
+
+.home>.center-image {
+    animation-delay: 200ms;
+}
+
+.home>.navigation {
+    animation-delay: 350ms;
+}
+
+.home>.side-notes {
+    animation-delay: 500ms;
+}
+
+.home>.location {
+    animation-delay: 650ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home>.name,
+    .home>.center-image,
+    .home>.navigation,
+    .home>.side-notes,
+    .home>.location {
+        animation: none;
+    }
+}
+
+/* Portfolio PDF link */
+.portfolio-label a,
+.portfolio-label a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+.portfolio-label a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.portfolio-label a:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+}

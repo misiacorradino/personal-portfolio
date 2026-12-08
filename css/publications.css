@@ -1,0 +1,1013 @@
+/* ---------- Page basics ---------- */
+
+.publications-page {
+    --publication-purple: #95658b;
+
+    margin: 0;
+    background: #fff;
+    color: #000;
+
+    font-family: "nitti", "Courier New", monospace;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.publications-page *,
+.publications-page *::before,
+.publications-page *::after {
+    box-sizing: border-box;
+}
+
+.publications-page h1,
+.publications-page h2,
+.publications-page p,
+.publications-page figure {
+    margin: 0;
+}
+
+.publications-page h1,
+.publications-page h2 {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.publications-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.publications-page p+p {
+    margin-top: 24px;
+}
+
+
+/* ---------- Fixed navigation ---------- */
+
+.publications-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #fff;
+}
+
+.publications-header-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.publications-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.publications-header a {
+    color: #000;
+    font-size: 15px;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.publications-brand {
+    flex-shrink: 0;
+}
+
+.publications-header a:hover {
+    color: var(--publication-purple);
+}
+
+.publications-header a:focus-visible {
+    outline: 1px solid var(--publication-purple);
+    outline-offset: 5px;
+}
+
+
+/* ---------- Main page ---------- */
+
+.publications-project {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 150px 40px 80px;
+}
+
+.publications-project section,
+.publication-heading {
+    scroll-margin-top: 120px;
+}
+
+.publications-page .series-title {
+    margin-bottom: 40px;
+    color: var(--publication-purple);
+    text-transform: uppercase;
+}
+
+
+/* ---------- Introduction and first photographs ---------- */
+
+.publications-opening {
+    display: grid;
+
+    /*
+       Introduction: 22%
+       White space: 23%
+       Photographs: 55%
+    */
+    grid-template-columns: minmax(0, 22fr) minmax(0, 55fr);
+    column-gap: 23%;
+    align-items: start;
+}
+
+.publications-opening>* {
+    min-width: 0;
+}
+
+.series-introduction {
+    text-transform: uppercase;
+}
+
+.publication-list {
+    margin: 24px 0;
+    padding-left: 20px;
+}
+
+.publication-list li+li {
+    margin-top: 4px;
+}
+
+.theory-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.theory-list li::before {
+    content: "- ";
+}
+
+/* Starts A WALK lower down, as in the prototype. */
+
+.publication-feature {
+    margin-top: 140px;
+}
+
+.publications-page .publication-heading {
+    margin-bottom: 44px;
+    color: var(--publication-purple);
+    text-transform: uppercase;
+}
+
+.publication-opening-images {
+    display: grid;
+    gap: 28px;
+}
+
+
+/* ---------- Alternating photographs and text ---------- */
+
+.publication-gallery {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    row-gap: 36px;
+    align-items: start;
+
+    margin-top: 56px;
+}
+
+.publication-gallery>* {
+    min-width: 0;
+}
+
+/* Left photograph: 55% of the content width. */
+
+.image-three {
+    grid-column: 1 / 12;
+    grid-row: 1;
+}
+
+/* Text beside image 3, with breathing room on either side. */
+
+.publication-description {
+    grid-column: 14 / 20;
+    grid-row: 1;
+
+    padding-top: 40px;
+    text-align: justify;
+}
+
+.publication-description p+p {
+    margin-top: 24px;
+}
+
+/* Right photograph: same width as the opening photographs. */
+
+.image-four {
+    grid-column: 10 / -1;
+    grid-row: 2;
+}
+
+/* Final photograph returns to the left. */
+
+.image-five {
+    grid-column: 1 / 12;
+    grid-row: 3;
+}
+
+
+/* ---------- Shared alignment for later publication titles ---------- */
+
+/*
+   Add this class to a future full-width publication section.
+   Its heading will align with A WALK.
+*/
+
+.publication-section {
+    margin-top: 120px;
+}
+
+.publications-page .publication-section>.publication-heading {
+    width: 55%;
+    margin-left: 45%;
+}
+
+
+/* ---------- Gentle entrance ---------- */
+
+@keyframes publicationAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.series-title,
+.series-introduction,
+.publication-feature,
+.publication-gallery {
+    animation:
+        publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.series-title {
+    animation-delay: 80ms;
+}
+
+.series-introduction {
+    animation-delay: 160ms;
+}
+
+.publication-feature {
+    animation-delay: 280ms;
+}
+
+.publication-gallery {
+    animation-delay: 420ms;
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .publications-header-inner {
+        padding: 25px 35px;
+    }
+
+    .publications-project {
+        padding: 135px 35px 70px;
+    }
+
+    .publications-opening {
+        grid-template-columns: minmax(0, 32fr) minmax(0, 55fr);
+        column-gap: 13%;
+    }
+
+    .publication-feature {
+        margin-top: 110px;
+    }
+
+    .publication-description {
+        grid-column: 13 / -1;
+        padding-top: 16px;
+        text-align: left;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+    .publications-header-inner {
+        padding: 20px;
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+    .publications-navigation {
+        gap: 10px 15px;
+    }
+
+    .publications-header a {
+        font-size: 12px;
+    }
+
+    .publications-project {
+        padding: 130px 22px 60px;
+    }
+
+    .publications-page .series-title {
+        margin-bottom: 30px;
+    }
+
+    .publications-opening {
+        display: block;
+    }
+
+    .series-introduction {
+        max-width: 460px;
+    }
+
+    .publication-feature {
+        margin-top: 60px;
+    }
+
+    .publications-page .publication-heading {
+        margin-bottom: 25px;
+    }
+
+    .publication-opening-images {
+        gap: 22px;
+    }
+
+    .publication-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        margin-top: 28px;
+    }
+
+    .publication-gallery>* {
+        width: 100%;
+    }
+
+    .publication-description {
+        padding: 8px 0;
+        text-align: left;
+    }
+
+    .publication-section {
+        margin-top: 70px;
+    }
+
+    .publications-page .publication-section>.publication-heading {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .series-title,
+    .series-introduction,
+    .publication-feature,
+    .publication-gallery {
+        animation: none;
+    }
+}
+
+@media (min-width: 701px) {
+    .publication-description {
+        align-self: start;
+        padding-top: 0;
+        margin-top: -24px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .publication-description {
+        margin-top: -100px;
+    }
+}
+
+/* ---------- This Intermittent Estrangement ---------- */
+
+.estrangement-section {
+    margin-top: 160px;
+}
+
+/* Same title column as A WALK. */
+
+.publications-page .estrangement-section>.publication-heading {
+    width: 55%;
+    margin-left: 45%;
+    margin-bottom: 70px;
+}
+
+
+/* ---------- Two independent columns ---------- */
+
+.estrangement-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5%;
+    align-items: start;
+}
+
+.estrangement-left,
+.estrangement-right {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.estrangement-left {
+    gap: 64px;
+}
+
+.estrangement-right {
+    gap: 56px;
+}
+
+.estrangement-photo {
+    width: 100%;
+    min-width: 0;
+}
+
+.estrangement-section img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* ---------- Text ---------- */
+
+.estrangement-introduction,
+.estrangement-method {
+    width: 72%;
+    margin-left: auto;
+    margin-right: auto;
+
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.estrangement-introduction {
+    margin-bottom: 16px;
+}
+
+.estrangement-method {
+    margin-top: 16px;
+}
+
+.estrangement-introduction p+p {
+    margin-top: 24px;
+}
+
+
+/* ---------- Large pinhole photographs ---------- */
+
+.estrangement-pinhole {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    margin-top: 90px;
+}
+
+.estrangement-negative-pair {
+    width: 80%;
+    align-self: flex-start;
+}
+
+.estrangement-positive-pair {
+    width: 93%;
+    align-self: flex-end;
+}
+
+
+/* ---------- Final three images ---------- */
+
+.estrangement-triptych {
+    display: flex;
+    align-items: flex-start;
+    gap: 3%;
+}
+
+.estrangement-triptych>figure {
+    min-width: 0;
+    flex-basis: 0;
+}
+
+/*
+   Proportions follow the original image dimensions,
+   keeping the three photographs the same height
+   without cropping them.
+*/
+
+.estrangement-triptych>figure:nth-child(1) {
+    flex-grow: 0.71415;
+}
+
+.estrangement-triptych>figure:nth-child(2) {
+    flex-grow: 0.66078;
+}
+
+.estrangement-triptych>figure:nth-child(3) {
+    flex-grow: 0.66523;
+}
+
+
+/* ---------- Gentle entrance ---------- */
+
+.estrangement-section {
+    animation:
+        publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .estrangement-section {
+        margin-top: 120px;
+    }
+
+    .estrangement-introduction,
+    .estrangement-method {
+        width: 88%;
+        text-align: left;
+    }
+
+    .estrangement-left,
+    .estrangement-right {
+        gap: 40px;
+    }
+
+    .estrangement-pinhole {
+        gap: 65px;
+        margin-top: 65px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+    .estrangement-section {
+        margin-top: 80px;
+    }
+
+    .publications-page .estrangement-section>.publication-heading {
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 35px;
+    }
+
+    .estrangement-columns {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    /*
+       Make the text and photographs share one flow
+       so their reading order is clear on a phone.
+    */
+
+    .estrangement-left,
+    .estrangement-right {
+        display: contents;
+    }
+
+    .estrangement-introduction,
+    .estrangement-method {
+        width: 100%;
+        margin: 0;
+        text-align: left;
+    }
+
+    .estrangement-introduction {
+        order: 0;
+        margin-bottom: 12px;
+    }
+
+    .estrangement-photo-1 {
+        order: 1;
+    }
+
+    .estrangement-photo-2 {
+        order: 2;
+    }
+
+    .estrangement-photo-3 {
+        order: 3;
+    }
+
+    .estrangement-photo-4 {
+        order: 4;
+    }
+
+    .estrangement-photo-5 {
+        order: 5;
+    }
+
+    .estrangement-method {
+        order: 6;
+        margin-top: 12px;
+    }
+
+    .estrangement-pinhole {
+        margin-top: 40px;
+        gap: 35px;
+    }
+
+    .estrangement-negative-pair,
+    .estrangement-positive-pair {
+        width: 100%;
+    }
+
+    .estrangement-triptych {
+        gap: 3%;
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .estrangement-section {
+        animation: none;
+    }
+}
+
+.estrangement-section {
+    margin-top: 360px;
+}
+
+@media (max-width: 1100px) {
+    .estrangement-section {
+        margin-top: 260px;
+    }
+}
+
+@media (max-width: 700px) {
+    .estrangement-section {
+        margin-top: 160px;
+    }
+}
+
+/* ---------- Local poetry font ---------- */
+
+@font-face {
+    font-family: "Benne";
+    src: url("../assets/fonts/Benne-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* ---------- Poetry section ---------- */
+
+.estrangement-poetry {
+    margin-top: 160px;
+}
+
+.estrangement-poetry figure {
+    min-width: 0;
+}
+
+.estrangement-poetry img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* ---------- Poem typography ---------- */
+
+.estrangement-poetry .publication-verse {
+    min-width: 0;
+
+    font-family: "Benne", Georgia, serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1.35;
+
+    color: #000;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+
+    overflow-wrap: break-word;
+}
+
+.estrangement-poetry .publication-verse p {
+    margin: 0;
+}
+
+.estrangement-poetry .publication-verse p+p {
+    margin-top: 1em;
+}
+
+/* Longer pauses between selected stanzas. */
+
+.estrangement-poetry .publication-verse p.verse-pause {
+    margin-top: 2em;
+}
+
+/*
+   Indentation scales with the text column.
+   No fixed spaces or tabs that could overflow on a phone.
+*/
+
+.publication-verse .verse-indent {
+    display: block;
+    padding-left: 20%;
+}
+
+.publication-verse .verse-far {
+    display: block;
+    padding-left: 60%;
+}
+
+.publication-verse .verse-right {
+    display: block;
+    text-align: right;
+}
+
+
+/* ---------- First collage and poem ---------- */
+
+.poetry-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: start;
+}
+
+.poetry-opening-left {
+    min-width: 0;
+}
+
+.poetry-opening-right {
+    padding-top: 50px;
+}
+
+.estrangement-poetry .verse-one {
+    width: 70%;
+    margin: 24px 0 0 30%;
+}
+
+
+/* ---------- Second scan and poem ---------- */
+
+.poetry-middle {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 50fr);
+    column-gap: 8%;
+    align-items: start;
+
+    margin-top: 100px;
+}
+
+.estrangement-poetry .verse-two {
+    padding-top: 60px;
+}
+
+
+/* ---------- Final collage and poem ---------- */
+
+.poetry-ending {
+    margin-top: 140px;
+}
+
+.poetry-ending-images {
+    width: 90%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5%;
+    align-items: start;
+}
+
+.estrangement-poetry .verse-three {
+    width: 75%;
+    margin: 70px 0 0 15%;
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .estrangement-poetry {
+        margin-top: 110px;
+    }
+
+    .estrangement-poetry .verse-one {
+        width: 85%;
+        margin-left: 15%;
+    }
+
+    .poetry-middle {
+        grid-template-columns: minmax(0, 38fr) minmax(0, 56fr);
+        column-gap: 6%;
+        margin-top: 80px;
+    }
+
+    .estrangement-poetry .verse-two {
+        padding-top: 30px;
+    }
+
+    .poetry-ending {
+        margin-top: 100px;
+    }
+
+    .poetry-ending-images {
+        width: 100%;
+    }
+
+    .estrangement-poetry .verse-three {
+        width: 85%;
+        margin-left: 10%;
+        margin-top: 50px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+    .estrangement-poetry {
+        margin-top: 80px;
+    }
+
+    /*
+       Show the two opening scans together,
+       followed by the first poem.
+    */
+
+    .poetry-opening {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+
+    .poetry-opening-left {
+        display: contents;
+    }
+
+    .poetry-opening-left>figure {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .poetry-opening-right {
+        grid-column: 2;
+        grid-row: 1;
+        padding-top: 20px;
+    }
+
+    .estrangement-poetry .verse-one {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        width: 100%;
+        margin: 0;
+    }
+
+    .poetry-middle {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        margin-top: 70px;
+    }
+
+    .poetry-middle-scan {
+        width: 80%;
+    }
+
+    .estrangement-poetry .verse-two {
+        padding-top: 0;
+    }
+
+    .poetry-ending {
+        margin-top: 70px;
+    }
+
+    .poetry-ending-images {
+        width: 100%;
+        column-gap: 3%;
+    }
+
+    .estrangement-poetry .verse-three {
+        width: 100%;
+        margin: 35px 0 0;
+    }
+
+    .publication-verse .verse-indent {
+        padding-left: 12%;
+    }
+
+    .publication-verse .verse-far {
+        padding-left: 50%;
+    }
+}
+
+/* ---------- Theoretical overview ---------- */
+
+.estrangement-theory {
+    width: 54%;
+    margin: 140px 0 0 26%;
+
+    font-family: "nitti", "Courier New", monospace;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.5;
+
+    color: #000;
+    text-transform: none;
+    text-align: justify;
+}
+
+.estrangement-theory h3 {
+    margin: 0 0 28px;
+    font: inherit;
+    text-align: left;
+}
+
+.estrangement-theory p+p {
+    margin-top: 24px;
+}
+
+/* Space between the overview and the poem collages. */
+
+.estrangement-theory+.estrangement-poetry {
+    margin-top: 120px;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .estrangement-theory {
+        width: 66%;
+        margin-top: 100px;
+        margin-left: 22%;
+    }
+
+    .estrangement-theory+.estrangement-poetry {
+        margin-top: 90px;
+    }
+}
+
+@media (max-width: 700px) {
+    .estrangement-theory {
+        width: 100%;
+        margin: 70px 0 0;
+        text-align: left;
+    }
+
+    .estrangement-theory+.estrangement-poetry {
+        margin-top: 60px;
+    }
+}
+
+.publications-page .publication-jump-link,
+.publications-page .publication-jump-link:visited {
+    color: #000;
+    text-decoration: none;
+}
+
+.publications-page .publication-jump-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.publications-page .publication-jump-link:focus-visible {
+    outline: 1px solid #000;
+    outline-offset: 4px;
+}
+
+#a-walk,
+#estrangement-title {
+    scroll-margin-top: 120px;
+}

@@ -1,0 +1,505 @@
+.works-page {
+    background: #000;
+    color: #fff;
+}
+
+/* Navigation */
+.works-page .top-navigation {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Gallery */
+.works {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px 40px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    position: relative;
+}
+
+/* Cards */
+.project-card {
+    position: relative;
+    height: 330px;
+    min-width: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    font-family: "nitti", monospace;
+    font-size: 18px;
+}
+
+.project-card-content {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+
+    color: inherit;
+    text-decoration: none;
+    letter-spacing: -0.08em;
+    line-height: 1.05;
+}
+
+.project-card-content:hover {
+    text-decoration: underline;
+}
+
+.project-card-content:focus-visible {
+    outline: 3px solid #95658b;
+    outline-offset: 3px;
+}
+
+/* Matching purple labels */
+.card-label,
+.women-label {
+    color: #95658b;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* A SERIES: top-left */
+.card-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* ON WOMEN: bottom-left */
+.women-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+}
+
+/* Publications */
+.publications-list {
+    position: absolute;
+    top: 20px;
+    left: 52%;
+    line-height: 1.08;
+    white-space: nowrap;
+}
+
+.framework-text {
+    position: absolute;
+    left: 52%;
+    bottom: 20px;
+    white-space: nowrap;
+}
+
+/* Activation */
+.game-text {
+    position: absolute;
+    left: 75%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+
+.activation-text {
+    position: absolute;
+    right: 15%;
+    bottom: 20px;
+}
+
+/* Bones / A Long Silence */
+.bones-text {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.silence-text {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.publication-text,
+.calendars-text,
+.website-text {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+.publication-text {
+    left: 20px;
+}
+
+.calendars-text,
+.website-text {
+    right: 20px;
+}
+
+/* Io... Donna */
+.io-donna-text {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* AI and Language image */
+.card-3 .project-thumbnail {
+    position: absolute;
+    top: 60px;
+    left: 4px;
+    width: calc(100% - 8px);
+    height: 266px;
+    display: block;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+/* Something Else image */
+.card-4 .project-thumbnail {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Smaller screens */
+@media (max-width: 1000px) {
+    .works-page .top-navigation {
+        padding: 24px;
+        gap: 12px 20px;
+    }
+
+    .works {
+        max-width: 540px;
+        padding: 32px 24px;
+    }
+
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card {
+        font-size: 16px;
+    }
+}
+
+/* Writings: keep its width, fit its height to the text. */
+.card-8 {
+    height: auto;
+    align-self: start;
+}
+
+.card-8 .project-card-content {
+    height: auto;
+}
+
+/* Cards enter gently when the page loads. */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.project-card {
+    animation: cardAppear 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Follow their current order on the page. */
+.project-card:nth-child(1) {
+    animation-delay: 80ms;
+}
+
+.project-card:nth-child(2) {
+    animation-delay: 200ms;
+}
+
+.project-card:nth-child(3) {
+    animation-delay: 320ms;
+}
+
+.project-card:nth-child(4) {
+    animation-delay: 440ms;
+}
+
+.project-card:nth-child(5) {
+    animation-delay: 560ms;
+}
+
+.project-card:nth-child(6) {
+    animation-delay: 680ms;
+}
+
+.project-card:nth-child(7) {
+    animation-delay: 800ms;
+}
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    .project-card {
+        animation: none;
+    }
+}
+
+
+
+
+
+/* Keep hidden views out of the layout. */
+.works-page [hidden] {
+    display: none !important;
+}
+
+/* MISIA at the right of the navigation */
+.works-page .top-navigation .misia-brand {
+    margin-left: auto;
+    color: inherit;
+}
+
+/* View choices above the projects */
+.view-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 48px;
+}
+
+.view-switcher button {
+    appearance: none;
+    border: 0;
+    padding: 6px 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.view-switcher button[aria-pressed="true"] {
+    color: #95658b;
+}
+
+.view-switcher button:hover {
+    text-decoration: underline;
+}
+
+.view-switcher button:focus-visible,
+.work-index a:focus-visible,
+.topic-item summary:focus-visible {
+    outline: 2px solid #95658b;
+    outline-offset: 5px;
+}
+
+/* List and topic use the white background in your references. */
+.works-page.text-view {
+    background: #fff;
+    color: #111;
+    min-height: 100svh;
+}
+
+/* List */
+.work-index {
+    padding-top: clamp(60px, 12vh, 160px);
+    padding-bottom: 40px;
+    color: #95658b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.index-group+.index-group {
+    margin-top: 48px;
+}
+
+.work-index a,
+.work-index .index-entry {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.work-index a:hover {
+    text-decoration: underline;
+}
+
+/* Topic headings arranged across the page */
+.topic-index {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 72px 24px;
+    padding: 60px 0 80px;
+    color: #95658b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.topic-item:nth-child(1) {
+    grid-column: 2 / 8;
+}
+
+.topic-item:nth-child(2) {
+    grid-column: 6 / 13;
+}
+
+.topic-item:nth-child(3) {
+    grid-column: 3 / 9;
+}
+
+.topic-item:nth-child(4) {
+    grid-column: 8 / 13;
+}
+
+.topic-item summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.topic-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.topic-item summary:hover {
+    text-decoration: underline;
+}
+
+.topic-item[open] summary {
+    margin-bottom: 20px;
+}
+
+.topic-item .work-index {
+    padding: 0;
+}
+
+/* Fit the new controls and topics on narrow screens. */
+@media (max-width: 700px) {
+    .view-switcher {
+        margin-bottom: 32px;
+    }
+
+    .work-index {
+        padding-top: 40px;
+    }
+
+    .topic-index {
+        display: block;
+        padding-top: 40px;
+    }
+
+    .topic-item+.topic-item {
+        margin-top: 48px;
+    }
+}
+
+@keyframes textAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* List groups and topic headings */
+#works-list:not([hidden])>.index-group,
+#works-topics:not([hidden])>.topic-item {
+    animation: textAppear 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+}
+
+#works-list>.index-group:nth-child(1),
+#works-topics>.topic-item:nth-child(1) {
+    --enter-delay: 80ms;
+}
+
+#works-list>.index-group:nth-child(2),
+#works-topics>.topic-item:nth-child(2) {
+    --enter-delay: 200ms;
+}
+
+#works-list>.index-group:nth-child(3),
+#works-topics>.topic-item:nth-child(3) {
+    --enter-delay: 320ms;
+}
+
+#works-list>.index-group:nth-child(4),
+#works-topics>.topic-item:nth-child(4) {
+    --enter-delay: 440ms;
+}
+
+#works-list>.index-group:nth-child(5) {
+    --enter-delay: 560ms;
+}
+
+/* Text revealed when someone opens a topic */
+.topic-item[open]>.work-index {
+    animation: textAppear 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    #works-list:not([hidden])>.index-group,
+    #works-topics:not([hidden])>.topic-item,
+    .topic-item[open]>.work-index {
+        animation: none;
+    }
+}
+
+/* Card 4: black links, underlined only on hover */
+
+.card-5 .project-card-content:hover {
+    text-decoration: none;
+}
+
+.card-5 .project-card-content a,
+.card-5 .project-card-content a:visited {
+    color: #000;
+    text-decoration: none;
+}
+
+.card-5 .project-card-content a:hover {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.card-5 .project-card-content a:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 5px;
+}
+
+/* Underline the text when hovering over cards 2 and 3 */
+
+.card-1 .project-card-content:hover>div,
+.card-2 .project-card-content:hover>div {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}

@@ -1,0 +1,226 @@
+/* Loaded last: replace the old entrance effects without changing the layout. */
+.project-card,
+#works-list:not([hidden])>.index-group,
+#works-topics:not([hidden])>.topic-item,
+.topic-item[open]>.work-index,
+.contact-card-front,
+.contact-card-back,
+.contact-details,
+.about-portrait,
+.about-copy,
+.about-copy p,
+.about-copy.is-line-reveal .about-line,
+.about-seated,
+.series-title,
+.series-introduction,
+.publication-feature,
+.publication-gallery,
+.estrangement-section,
+.oddities-research-row,
+.oddities-theory-layout,
+.curiosities-section,
+.bones-feature .publication-opening-images,
+.bones-extract-row,
+.bones-poem-row,
+.silence-gallery,
+.ai-project .project-introduction,
+.ai-project .diagram-section,
+.ai-project .detail-images,
+.ai-project .project-explanation,
+.ai-project .temperature-comparison,
+.ai-project .visual-essays,
+.donna-feature,
+.donna-introduction-row,
+.donna-factory,
+.donna-archive,
+.donna-diagrams,
+.donna-visual-essay,
+.donna-collages,
+.donna-publications,
+.nodus-project,
+.postcards-project,
+.posters-project,
+.writings-documents,
+.writings-poems {
+    animation: none !important;
+}
+
+/* Native hash navigation keeps working, including browser Back/Forward. */
+main [id] {
+    scroll-margin-top: 120px;
+}
+
+.writing-poem,
+.topic-item {
+    box-sizing: border-box;
+}
+
+/* The original position and dimensions of each archival item stay intact. */
+.donna-archive-piece.is-dragging img {
+    filter: drop-shadow(0 5px 7px rgb(0 0 0 / 15%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .donna-archive-piece img {
+        transition: filter 160ms ease-out;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@media print {
+    .donna-archive-piece img {
+        filter: none;
+    }
+}
+
+/* ==========================================================================
+   Home entrance: pure CSS, so it starts on first paint with no flash and no JS.
+   ========================================================================== */
+
+:root {
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+@keyframes home-rise {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes home-image {
+    from {
+        opacity: 0;
+        scale: 1.025;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes home-slide {
+    from {
+        opacity: 0;
+        translate: -8px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* The "misia" in the name starts in the body colour and warms to purple. */
+@keyframes home-misia {
+    from {
+        color: #111;
+    }
+
+    to {
+        color: #95658b;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* `backwards` (not `both`) so the final state is released and the
+       cursor drift in motion.js can use `translate` afterwards. */
+    .home>.name {
+        animation: home-rise 1200ms var(--ease-out) 100ms backwards;
+    }
+
+    .home>.name .misia-highlight {
+        animation: home-misia 1600ms ease-in-out 1000ms backwards;
+    }
+
+    .home>.center-image {
+        animation: home-image 1600ms var(--ease-out) 200ms backwards;
+    }
+
+    .home>.navigation a {
+        animation: home-slide 900ms var(--ease-out) backwards;
+    }
+
+    .home>.navigation a:nth-child(1) {
+        animation-delay: 550ms;
+    }
+
+    .home>.navigation a:nth-child(2) {
+        animation-delay: 620ms;
+    }
+
+    .home>.navigation a:nth-child(3) {
+        animation-delay: 690ms;
+    }
+
+    .home>.navigation a:nth-child(4) {
+        animation-delay: 760ms;
+    }
+
+    .home>.navigation a:nth-child(5) {
+        animation-delay: 830ms;
+    }
+
+    .home>.side-notes {
+        animation: home-rise 1200ms var(--ease-out) 800ms backwards;
+    }
+
+    .home>.location {
+        animation: home-rise 1200ms var(--ease-out) 950ms backwards;
+    }
+}
+
+/* Page-to-page view transitions removed: they froze the old page, then dissolved
+   black to white through grey on every click. Pages now switch instantly. */
+
+/* ==========================================================================
+   Hover touches (mouse only)
+   ========================================================================== */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    /* Home menu: the other links step back while one is in focus. */
+    .home>.navigation a {
+        transition: opacity 250ms ease-out;
+    }
+
+    .home>.navigation:hover a:not(:hover) {
+        opacity: .35;
+    }
+
+    /* Works cards lift very slightly. */
+    .project-card {
+        transition: translate 250ms var(--ease-out);
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+        translate: 0 -4px;
+    }
+
+    /* Header links on the inner pages ease between colours. */
+    .about-header a,
+    .top-navigation a {
+        transition: color 220ms ease-out, opacity 220ms ease-out;
+    }
+
+    .top-navigation:hover a:not(:hover) {
+        opacity: .5;
+    }
+}

@@ -1,0 +1,566 @@
+/* ---------- Oddities from My Balcony ---------- */
+
+/*
+   Navigation, basic typography and opening columns
+   come from publications.css.
+*/
+
+.activation-project {
+    padding-bottom: 120px;
+}
+
+/* Same heading column as the previous project pages. */
+
+.activation-page .oddities-feature {
+    margin-top: 180px;
+}
+
+.activation-page .oddities-feature>.publication-heading {
+    margin-bottom: 32px;
+}
+
+/* Keep HERE and its list close together. */
+
+.activation-page .publication-list {
+    margin-top: 8px;
+}
+
+
+/* ---------- Research text and photograph 3 ---------- */
+
+.oddities-research-row {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    align-items: center;
+    margin-top: 28px;
+}
+
+.oddities-research-row>* {
+    min-width: 0;
+}
+
+/*
+   Text begins slightly inward from the left edge.
+   Photograph aligns with the two photographs above.
+*/
+
+.oddities-research {
+    grid-column: 3 / 9;
+    grid-row: 1;
+    text-align: justify;
+}
+
+.oddities-image-three {
+    grid-column: 10 / -1;
+    grid-row: 1;
+}
+
+
+/* ---------- Photograph 4 and theoretical texts ---------- */
+
+.oddities-theory-layout {
+    width: 90%;
+    margin: 48px 0 0 10%;
+
+    display: grid;
+    grid-template-columns: minmax(0, 57fr) minmax(0, 37fr);
+    column-gap: 6%;
+    align-items: start;
+}
+
+.oddities-theory-layout>*,
+.oddities-theory-left {
+    min-width: 0;
+}
+
+.oddities-theory {
+    text-align: justify;
+}
+
+.oddities-theory h3 {
+    margin: 0 0 28px;
+    font: inherit;
+    text-align: left;
+}
+
+.oddities-theory strong {
+    font-weight: 700;
+}
+
+/* Text beneath the fourth photograph. */
+
+.oddities-mythogeography {
+    width: 62%;
+    margin-top: 52px;
+}
+
+/* Text beside the fourth photograph. */
+
+.oddities-psychogeography {
+    padding-top: 80px;
+}
+
+
+/* ---------- Alignment for the next work ---------- */
+
+/*
+   Use activation-work on the next work's section.
+   Its title will share the Oddities title column.
+*/
+
+.activation-work {
+    margin-top: 360px;
+}
+
+.activation-page .activation-work>.publication-heading {
+    width: 55%;
+    margin-left: 45%;
+}
+
+
+/* ---------- Gentle entrance ---------- */
+
+/*
+   The opening title, introduction and photographs
+   already use the animation in publications.css.
+*/
+
+.oddities-research-row,
+.oddities-theory-layout {
+    animation:
+        publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oddities-research-row {
+    animation-delay: 420ms;
+}
+
+.oddities-theory-layout {
+    animation-delay: 560ms;
+}
+
+
+/* ---------- Tablet and narrower windows ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    .activation-page .oddities-feature {
+        margin-top: 110px;
+    }
+
+    .oddities-research {
+        grid-column: 1 / 9;
+        padding: 24px 0;
+        text-align: left;
+    }
+
+    .oddities-theory-layout {
+        width: 100%;
+        margin-left: 0;
+
+        grid-template-columns:
+            minmax(0, 55fr) minmax(0, 39fr);
+        column-gap: 6%;
+    }
+
+    .oddities-theory {
+        text-align: left;
+    }
+
+    .oddities-mythogeography {
+        width: 85%;
+        margin-top: 36px;
+    }
+
+    .oddities-psychogeography {
+        padding-top: 32px;
+    }
+
+    .activation-work {
+        margin-top: 260px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+
+    .activation-project {
+        padding-bottom: 70px;
+    }
+
+    .activation-page .oddities-feature {
+        margin-top: 60px;
+    }
+
+    .activation-page .oddities-feature>.publication-heading {
+        margin-bottom: 25px;
+    }
+
+    .oddities-research-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .oddities-research {
+        text-align: left;
+    }
+
+    .oddities-theory-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        width: 100%;
+        margin: 30px 0 0;
+    }
+
+    /*
+       On a phone:
+       photograph 4, psychogeography, mythogeography.
+    */
+
+    .oddities-theory-left {
+        display: contents;
+    }
+
+    .oddities-theory-left>figure {
+        order: 0;
+    }
+
+    .oddities-psychogeography {
+        order: 1;
+        padding-top: 0;
+    }
+
+    .oddities-mythogeography {
+        order: 2;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .oddities-theory {
+        text-align: left;
+    }
+
+    .oddities-theory h3 {
+        margin-bottom: 24px;
+    }
+
+    .activation-work {
+        margin-top: 160px;
+    }
+
+    .activation-page .activation-work>.publication-heading {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .oddities-research-row,
+    .oddities-theory-layout {
+        animation: none;
+    }
+}
+
+/* ---------- A Walk of Curiosities ---------- */
+
+/*
+   The existing activation-work rules control the gap
+   between the zine and this work, and align their titles.
+*/
+
+.activation-page .curiosities-section>.publication-heading {
+    margin-bottom: 36px;
+}
+
+.curiosities-section figure,
+.curiosities-section div {
+    min-width: 0;
+}
+
+
+/* ---------- Opening text ---------- */
+
+.curiosities-introduction {
+    width: 34%;
+    margin-left: 45%;
+    text-align: justify;
+}
+
+
+/* ---------- First photograph ---------- */
+
+.activation-page .curiosities-hero {
+    width: 84%;
+    margin: 56px auto 0;
+}
+
+
+/* ---------- Photographs 2 and 3 ---------- */
+
+.curiosities-playing {
+    width: 96%;
+    margin: 40px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4%;
+}
+
+
+/* ---------- Description beside photograph 4 ---------- */
+
+.curiosities-method-row {
+    display: grid;
+    grid-template-columns: minmax(0, 32fr) minmax(0, 62fr);
+    column-gap: 6%;
+    align-items: center;
+
+    margin-top: 70px;
+}
+
+.curiosities-method {
+    text-align: justify;
+}
+
+
+/* ---------- Photograph 5 ---------- */
+
+.activation-page .curiosities-reading {
+    width: 65%;
+    margin: 70px 0 0 7%;
+}
+
+
+/* ---------- Photographs 6 and 7 ---------- */
+
+.curiosities-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3%;
+
+    margin-top: 90px;
+}
+
+
+/* ---------- Overview of the game ---------- */
+
+.activation-page .curiosities-archive {
+    width: 66%;
+    margin: 70px auto 0;
+}
+
+
+/* ---------- Story extract ---------- */
+
+/*
+   Benne is already loaded by publications.css.
+   The small introductory note remains in Nitti.
+*/
+
+.curiosities-story {
+    width: 52%;
+    margin: 90px 0 0 9%;
+}
+
+.curiosities-story-note {
+    width: 38%;
+    font-family: "nitti", "Courier New", monospace;
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.curiosities-extract {
+    margin-top: 64px;
+
+    font-family: "Benne", Georgia, serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1.35;
+
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    overflow-wrap: break-word;
+}
+
+.curiosities-extract h3 {
+    margin: 0 0 40px;
+
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.08;
+}
+
+.curiosities-extract p+p {
+    margin-top: 1em;
+}
+
+
+/* ---------- Gentle entrance ---------- */
+
+.curiosities-section {
+    animation:
+        publicationAppear 2200ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+}
+
+
+/* ---------- Tablet and narrower windows ---------- */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    .curiosities-introduction {
+        width: 48%;
+        text-align: left;
+    }
+
+    .curiosities-method-row {
+        grid-template-columns:
+            minmax(0, 39fr) minmax(0, 55fr);
+
+        margin-top: 50px;
+    }
+
+    .curiosities-method {
+        text-align: left;
+    }
+
+    .activation-page .curiosities-reading {
+        width: 72%;
+        margin-top: 50px;
+    }
+
+    .curiosities-details {
+        margin-top: 65px;
+    }
+
+    .activation-page .curiosities-archive {
+        width: 78%;
+        margin-top: 55px;
+    }
+
+    .curiosities-story {
+        width: 68%;
+        margin-top: 70px;
+    }
+
+    .curiosities-story-note {
+        width: 48%;
+    }
+
+    .curiosities-extract {
+        margin-top: 50px;
+    }
+
+    .curiosities-extract h3 {
+        font-size: 34px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+
+    .activation-page .curiosities-section>.publication-heading {
+        margin-bottom: 28px;
+    }
+
+    .curiosities-introduction {
+        width: 100%;
+        margin-left: 0;
+        text-align: left;
+    }
+
+    .activation-page .curiosities-hero {
+        width: 100%;
+        margin-top: 35px;
+    }
+
+    .curiosities-playing {
+        width: 100%;
+        margin-top: 24px;
+        gap: 3%;
+    }
+
+    .curiosities-method-row {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        margin-top: 35px;
+    }
+
+    .curiosities-method-row>* {
+        width: 100%;
+    }
+
+    .curiosities-method {
+        text-align: left;
+    }
+
+    .activation-page .curiosities-reading {
+        width: 100%;
+        margin: 30px 0 0;
+    }
+
+    .curiosities-details {
+        margin-top: 35px;
+    }
+
+    .activation-page .curiosities-archive {
+        width: 100%;
+        margin-top: 35px;
+    }
+
+    .curiosities-story {
+        width: 100%;
+        margin: 60px 0 0;
+    }
+
+    .curiosities-story-note {
+        width: 60%;
+        max-width: 230px;
+    }
+
+    .curiosities-extract {
+        margin-top: 40px;
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .curiosities-extract h3 {
+        margin-bottom: 30px;
+        font-size: 32px;
+        line-height: 1.1;
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .curiosities-section {
+        animation: none;
+    }
+}
+
+#oddities-title,
+#curiosities-title {
+    scroll-margin-top: 120px;
+}
