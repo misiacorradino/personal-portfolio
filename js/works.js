@@ -6,7 +6,7 @@ const navigation = document.querySelector(".top-navigation");
 /* Add MISIA to the navigation. */
 const brand = document.createElement("a");
 brand.className = "misia-brand";
-brand.href = "index.html";
+brand.href = "../index.html";
 brand.textContent = "MISIA";
 navigation.append(brand);
 
